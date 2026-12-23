@@ -58,8 +58,8 @@ jobs:
           $g.CopyFromScreen($screen.Location, [System.Drawing.Point]::Empty, $screen.Size)
           $r = New-Object Win32+RECT
           if ($h -ne [IntPtr]::Zero -and [Win32]::GetWindowRect($h, [ref]$r)) {
-            $x = [Math]::Max(0, $r.Left - 8); $y = [Math]::Max(0, $r.Top - 8)
-            $w = [Math]::Min($screen.Width - $x, $r.Right - $r.Left + 16); $hh = [Math]::Min($screen.Height - $y, $r.Bottom - $r.Top + 16)
+            $x = [Math]::Max(0, $r.Left); $y = [Math]::Max(0, $r.Top)
+            $w = [Math]::Min($screen.Width - $x, $r.Right - $r.Left); $hh = [Math]::Min($screen.Height - $y, $r.Bottom - $r.Top)
             $crop = $full.Clone((New-Object System.Drawing.Rectangle $x, $y, $w, $hh), $full.PixelFormat)
             $crop.Save("docs\window.png", [System.Drawing.Imaging.ImageFormat]::Png)
             Write-Host "Window captured: $w x $hh"

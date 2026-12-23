@@ -8,6 +8,10 @@ What you get:
 - **A one-file `.exe`** built with PyInstaller, by `build.bat` on any Windows machine or by the included GitHub Actions workflow on a clean Windows runner (the `.exe` appears as a downloadable artifact of the run).
 - **Tests** that run without a display, so the wiring is checked before every build.
 
+![The generated window: file pickers, a number field, a checkbox, Run and Clear log buttons, a progress bar and a live log pane](docs/window.png)
+
+<sub>Screenshot taken by the GitHub Actions workflow on a clean Windows runner right after building the .exe, so it always shows the current code.</sub>
+
 ## Adapt it to your script (one file)
 
 Edit `job.py` and nothing else:
