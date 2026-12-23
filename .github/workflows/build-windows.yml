@@ -45,8 +45,11 @@ jobs:
           }
           "@
           # A one-file PyInstaller exe starts a child process that owns the window, so look the window up by its title.
-          $h = [Win32]::FindWindow($null, "My tool")
-          if ($h -eq [IntPtr]::Zero) { $p.Refresh(); $h = $p.MainWindowHandle }
+          $h = [IntPtr]::Zero
+          $owner = Get-Process | Where-Object { $_.MainWindowTitle -eq "My tool" } | Select-Object -First 1
+          if ($owner) { $h = $owner.MainWindowHandle }
+          if ($h -eq [IntPtr]::Zero) { $h = [Win32]::FindWindow([NullString]::Value, "My tool") }
+          Write-Host "Window handle: $h"
           New-Item -ItemType Directory -Force docs | Out-Null
           $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
           $full = New-Object System.Drawing.Bitmap $screen.Width, $screen.Height
